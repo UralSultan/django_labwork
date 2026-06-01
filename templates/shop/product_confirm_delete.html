@@ -1,0 +1,17 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Delete {{ product.name }} | My market{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>Delete product</h1>
+    <p>Are you sure you want to delete "{{ product.name }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button class="button button-danger" type="submit">Delete</button>
+            <a class="button button-light" href="{% url 'product_detail' product.pk %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

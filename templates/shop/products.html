@@ -1,0 +1,38 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}My market{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Fresh picks</p>
+        <h1>Products</h1>
+    </div>
+    <a class="button" href="{% url 'product_add' %}">Add product</a>
+</section>
+
+{% if products %}
+    <section class="product-grid">
+        {% for product in products %}
+            <article class="product-card">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+                <div class="card-body">
+                    <p class="category">{{ product.category.name }}</p>
+                    <h2>{{ product.name }}</h2>
+                    <p class="price">${{ product.price }}</p>
+                    <div class="card-actions">
+                        <a href="{% url 'product_detail' product.pk %}">View more</a>
+                        <a href="{% url 'product_edit' product.pk %}">Edit</a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% else %}
+    <div class="empty-state">
+        <h2>No products yet</h2>
+        <p>Create the first product to fill the market page.</p>
+        <a class="button" href="{% url 'product_add' %}">Add product</a>
+    </div>
+{% endif %}
+{% endblock %}

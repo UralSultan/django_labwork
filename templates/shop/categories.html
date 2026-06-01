@@ -1,0 +1,38 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Categories | My market{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Catalog</p>
+        <h1>Categories</h1>
+    </div>
+    <a class="button" href="{% url 'category_add' %}">Add category</a>
+</section>
+
+<section class="category-list">
+    {% for category in categories %}
+        <article class="category-row">
+            <div>
+                <h2>{{ category.name }}</h2>
+                <p>{{ category.description|default:'No description.' }}</p>
+                <span>{{ category.products_count }} product{{ category.products_count|pluralize }}</span>
+            </div>
+            <div class="row-actions">
+                <a class="button button-light" href="{% url 'category_edit' category.pk %}">Edit</a>
+                <form method="post" action="{% url 'category_delete' category.pk %}">
+                    {% csrf_token %}
+                    <button class="button button-danger" type="submit">Delete</button>
+                </form>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h2>No categories yet</h2>
+            <p>Add a category before creating products.</p>
+            <a class="button" href="{% url 'category_add' %}">Add category</a>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }} | My market{% endblock %}
+
+{% block content %}
+<article class="detail-layout">
+    <div class="detail-image">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+    </div>
+    <div class="detail-content">
+        <p class="category">{{ product.category.name }}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="price price-large">${{ product.price }}</p>
+        <p class="description">{{ product.description|default:'No description provided.' }}</p>
+        <dl class="meta">
+            <div>
+                <dt>Date added</dt>
+                <dd>{{ product.created_at|date:'d.m.Y H:i' }}</dd>
+            </div>
+        </dl>
+        <div class="actions">
+            <a class="button" href="{% url 'product_edit' product.pk %}">Edit product</a>
+            <a class="button button-light" href="{% url 'products' %}">Back to products</a>
+            <form method="post" action="{% url 'product_delete' product.pk %}">
+                {% csrf_token %}
+                <button class="button button-danger" type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+</article>
+{% endblock %}

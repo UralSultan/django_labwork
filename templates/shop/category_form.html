@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ title }} | My market{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>{{ title }}</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <label class="field">
+                <span>{{ field.label }}</span>
+                {{ field }}
+                {% for error in field.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </label>
+        {% endfor %}
+        <div class="actions">
+            <button class="button" type="submit">Create category</button>
+            <a class="button button-light" href="{% url 'categories' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

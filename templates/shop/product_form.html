@@ -1,0 +1,28 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ title }} | My market{% endblock %}
+
+{% block content %}
+<section class="form-panel wide-form">
+    <h1>{{ title }}</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+            {% for field in form %}
+                <label class="field {% if field.name == 'description' %}field-full{% endif %}">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}
+                        <small class="error">{{ error }}</small>
+                    {% endfor %}
+                </label>
+            {% endfor %}
+        </div>
+        <div class="actions">
+            <button class="button" type="submit">Save product</button>
+            <a class="button button-light" href="{% url 'products' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
