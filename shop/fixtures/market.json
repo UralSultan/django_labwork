@@ -1,0 +1,74 @@
+[
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": {
+      "name": "Laptops",
+      "description": "Portable computers for study, work, and creative tasks."
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": {
+      "name": "Headphones",
+      "description": "Audio gear for music, calls, and gaming."
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 3,
+    "fields": {
+      "name": "Cameras",
+      "description": "Photo and video equipment."
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "name": "MacBook Air",
+      "description": "Lightweight laptop with a bright display and all-day battery life.",
+      "category": 1,
+      "created_at": "2026-06-01T12:00:00Z",
+      "price": "1299.00",
+      "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "name": "Studio Headphones",
+      "description": "Closed-back headphones with clear sound and comfortable ear pads.",
+      "category": 2,
+      "created_at": "2026-06-01T12:10:00Z",
+      "price": "249.99",
+      "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "name": "Mirrorless Camera",
+      "description": "Compact camera body with fast autofocus and sharp image quality.",
+      "category": 3,
+      "created_at": "2026-06-01T12:20:00Z",
+      "price": "899.50",
+      "image_url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "name": "Gaming Laptop",
+      "description": "Powerful laptop with a high refresh rate display and dedicated graphics.",
+      "category": 1,
+      "created_at": "2026-06-01T12:30:00Z",
+      "price": "1599.00",
+      "image_url": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=900&q=80"
+    }
+  }
+]
